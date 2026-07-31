@@ -3,6 +3,7 @@ import KonceptLayout from '../layouts/KonceptLayout.astro';
 import KonceptHeader from '../components/KonceptHeader.astro';
 import KonceptHero from '../components/KonceptHero.astro';
 import KonceptFooter from '../components/KonceptFooter.astro';
+import { asset } from '../utils/paths.js';
 ---
 
 <KonceptLayout title="Kontakt">
@@ -11,14 +12,15 @@ import KonceptFooter from '../components/KonceptFooter.astro';
     <KonceptHero
       title="Kontakt"
       subtitle="Domluvte si s námi vystoupení"
+      backgroundImage={asset('/images/hero-1.jpeg')}
     />
     
-    <section class="contact-section section">
+    <section class="contact-section section--dark">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-form-wrapper">
-            <h2>Poptat vystoupení</h2>
-            <form class="contact-form" action="mailto:info@shsheretik.cz" method="POST" enctype="text/plain">
+            <h2 class="section-title">Poptat vystoupení</h2>
+            <form class="contact-form parchment-card" action="mailto:info@shsheretik.cz" method="POST" enctype="text/plain">
               <div class="form-group">
                 <label for="event-type">Typ akce</label>
                 <select id="event-type" name="event-type">
@@ -49,12 +51,12 @@ import KonceptFooter from '../components/KonceptFooter.astro';
                 <textarea id="message" name="message" rows="5" placeholder="Popište svou akci..."></textarea>
               </div>
               
-              <button type="submit" class="btn btn--primary">Odeslat poptávku</button>
+              <button type="submit" class="btn btn--terracotta">Odeslat poptávku</button>
             </form>
           </div>
           
           <div class="contact-info-wrapper">
-            <div class="contact-info-card">
+            <div class="contact-info-card parchment-card">
               <h3>Kontaktní údaje</h3>
               <div class="contact-item">
                 <span class="contact-icon">✉️</span>
@@ -71,7 +73,7 @@ import KonceptFooter from '../components/KonceptFooter.astro';
               </div>
             </div>
             
-            <div class="contact-info-card">
+            <div class="contact-info-card parchment-card">
               <h3>Technické info</h3>
               <ul class="tech-requirements">
                 <li>Prostor pro vystoupení: min. 6×6 m</li>
@@ -90,7 +92,14 @@ import KonceptFooter from '../components/KonceptFooter.astro';
 
 <style>
   .contact-section {
-    background: var(--bg-secondary);
+    padding: clamp(4rem, 10vw, 7rem) 0;
+  }
+  
+  .section-title {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    font-weight: 700;
   }
   
   .contact-grid {
@@ -102,14 +111,11 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   }
   
   .contact-form-wrapper h2 {
-    color: var(--text-primary);
-    margin-bottom: 2rem;
+    text-align: left;
   }
   
   .contact-form {
-    background: var(--bg-card);
     padding: 2.5rem;
-    border-radius: var(--radius);
   }
   
   .form-group {
@@ -120,7 +126,7 @@ import KonceptFooter from '../components/KonceptFooter.astro';
     display: block;
     margin-bottom: 0.5rem;
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: 600;
   }
   
   .form-group input,
@@ -128,8 +134,8 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   .form-group textarea {
     width: 100%;
     padding: 0.9rem 1rem;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
+    background: white;
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
     color: var(--text-primary);
     font-family: var(--font-body);
@@ -141,7 +147,7 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   .form-group select:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--accent-gold);
   }
   
   .form-group textarea {
@@ -156,15 +162,14 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   }
   
   .contact-info-card {
-    background: var(--bg-card);
     padding: 2rem;
-    border-radius: var(--radius);
   }
   
   .contact-info-card h3 {
     color: var(--text-primary);
     margin-bottom: 1.5rem;
     font-size: 1.25rem;
+    font-weight: 700;
   }
   
   .contact-item {
@@ -179,11 +184,12 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   }
   
   .contact-item a {
-    color: var(--accent);
+    color: var(--accent-gold);
+    font-weight: 600;
   }
   
   .contact-item p {
-    color: var(--text-secondary);
+    color: var(--text-primary);
   }
   
   .contact-social {
@@ -209,15 +215,15 @@ import KonceptFooter from '../components/KonceptFooter.astro';
   .tech-requirements li {
     padding: 0.75rem 0 0.75rem 1.5rem;
     position: relative;
-    color: var(--text-secondary);
-    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
   }
   
   .tech-requirements li::before {
     content: '•';
     position: absolute;
     left: 0;
-    color: var(--accent);
+    color: var(--accent-gold);
   }
   
   .tech-requirements li:last-child {

@@ -5,8 +5,8 @@ interface Props {
   title: string;
   subtitle?: string;
   backgroundImage?: string;
-  cta1?: { text: string; href: string };
-  cta2?: { text: string; href: string };
+  cta1?: { text: string; href: string; variant?: string };
+  cta2?: { text: string; href: string; variant?: string };
 }
 
 const {
@@ -21,14 +21,23 @@ const {
 <section class="koncept-hero">
   <div class="hero-bg">
     <img src={backgroundImage} alt="" />
+    <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
-    <h1>{title}</h1>
+    <h1 class="hero-title">{title}</h1>
     {subtitle && <p class="hero-subtitle">{subtitle}</p>}
     {(cta1 || cta2) && (
       <div class="hero-cta">
-        {cta1 && <a href={cta1.href} class="btn btn--primary">{cta1.text}</a>}
-        {cta2 && <a href={cta2.href} class="btn btn--outline">{cta2.text}</a>}
+        {cta1 && (
+          <a href={cta1.href} class={`btn ${cta1.variant || 'btn--gold'}`}>
+            {cta1.text}
+          </a>
+        )}
+        {cta2 && (
+          <a href={cta2.href} class={`btn ${cta2.variant || 'btn--outline'}`}>
+            {cta2.text}
+          </a>
+        )}
       </div>
     )}
   </div>
@@ -54,7 +63,17 @@ const {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.4);
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 26, 26, 0.7) 0%,
+      rgba(26, 26, 26, 0.5) 50%,
+      rgba(26, 26, 26, 0.8) 100%
+    );
   }
   
   .hero-content {
@@ -65,15 +84,18 @@ const {
     padding: 2rem;
   }
   
-  .hero-content h1 {
-    color: white;
+  .hero-title {
+    color: var(--text-light);
     margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 700;
   }
   
   .hero-subtitle {
     font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(232, 228, 222, 0.9);
     margin-bottom: 2.5rem;
+    line-height: 1.7;
   }
   
   .hero-cta {

@@ -1,5 +1,5 @@
 ---
-import { asset } from '../utils/paths.js';
+import { page } from '../utils/paths.js';
 ---
 
 <footer class="koncept-footer">
@@ -26,9 +26,9 @@ import { asset } from '../utils/paths.js';
 
 <style>
   .koncept-footer {
-    background: var(--bg-primary);
-    border-top: 1px solid var(--border);
+    background: var(--bg-dark);
     padding: 3rem 0 2rem;
+    border-top: 1px solid var(--border-dark);
   }
   
   .footer-content {
@@ -41,12 +41,13 @@ import { asset } from '../utils/paths.js';
   }
   
   .footer-contact h4 {
-    color: var(--text-primary);
+    color: var(--text-light);
     margin-bottom: 0.75rem;
+    font-weight: 700;
   }
   
   .footer-contact a {
-    color: var(--accent);
+    color: var(--accent-gold);
   }
   
   .footer-social {
@@ -66,11 +67,11 @@ import { asset } from '../utils/paths.js';
   .footer-bottom {
     text-align: center;
     padding-top: 2rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-dark);
   }
   
   .footer-bottom p {
-    color: var(--text-muted);
+    color: rgba(232, 228, 222, 0.6);
     font-size: 0.9rem;
   }
 </style>

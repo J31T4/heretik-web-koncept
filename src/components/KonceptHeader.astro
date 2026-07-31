@@ -14,7 +14,7 @@ import { page, asset } from '../utils/paths.js';
       <a href={page('/galerie')}>Galerie</a>
       <a href={page('/kontakt')}>Kontakt</a>
     </nav>
-    <a href={page('/kontakt')} class="btn btn--primary header-cta">Poptat vystoupení</a>
+    <a href={page('/kontakt')} class="btn btn--gold header-cta">Poptat vystoupení</a>
     <button class="header-hamburger" id="hamburgerBtn" aria-label="Menu">
       <span></span>
       <span></span>
@@ -47,10 +47,9 @@ import { page, asset } from '../utils/paths.js';
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(26, 26, 26, 0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background: var(--bg-dark);
     padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border-dark);
   }
   
   .koncept-header .container {
@@ -64,10 +63,9 @@ import { page, asset } from '../utils/paths.js';
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
+    color: var(--text-light);
   }
   
   .header-logo {
@@ -83,12 +81,12 @@ import { page, asset } from '../utils/paths.js';
   .header-nav a {
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: rgba(232, 228, 222, 0.8);
     transition: color 0.3s var(--ease);
   }
   
   .header-nav a:hover {
-    color: var(--accent);
+    color: var(--accent-gold);
   }
   
   .header-cta {
@@ -110,7 +108,7 @@ import { page, asset } from '../utils/paths.js';
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--text-primary);
+    background: var(--text-light);
     transition: all 0.3s var(--ease);
     transform-origin: center;
   }
@@ -134,8 +132,8 @@ import { page, asset } from '../utils/paths.js';
       right: 0;
       width: 280px;
       height: 100vh;
-      background: var(--bg-primary);
-      border-left: 1px solid var(--border);
+      background: var(--bg-dark);
+      border-left: 1px solid var(--border-dark);
       flex-direction: column;
       padding: 6rem 2rem 2rem;
       gap: 2rem;
@@ -150,6 +148,7 @@ import { page, asset } from '../utils/paths.js';
     
     .header-nav a {
       font-size: 1rem;
+      color: var(--text-light);
     }
     
     .header-cta {

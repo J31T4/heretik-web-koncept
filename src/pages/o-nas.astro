@@ -3,7 +3,7 @@ import KonceptLayout from '../layouts/KonceptLayout.astro';
 import KonceptHeader from '../components/KonceptHeader.astro';
 import KonceptHero from '../components/KonceptHero.astro';
 import KonceptFooter from '../components/KonceptFooter.astro';
-import { asset } from '../utils/paths.js';
+import { asset, page } from '../utils/paths.js';
 ---
 
 <KonceptLayout title="O nás">
@@ -15,14 +15,14 @@ import { asset } from '../utils/paths.js';
       backgroundImage={asset('/images/hero-1.jpeg')}
     />
     
-    <section class="about-section section">
+    <section class="about-section section--dark">
       <div class="container">
         <div class="about-block">
           <div class="about-image">
             <img src={asset('/images/gallery-1.jpeg')} alt="Naše historie" />
           </div>
           <div class="about-content">
-            <h2>Naše historie</h2>
+            <h2 class="serif-title">Naše historie</h2>
             <p>
               Spolek HERETIK vznikl v roce 2020. Zabývá se tvorbou vystoupení, studiem 
               dobových technik, nácvikem a předváděním šermu. Naši členové mají letitou 
@@ -37,7 +37,7 @@ import { asset } from '../utils/paths.js';
         
         <div class="about-block reverse">
           <div class="about-content">
-            <h2>Filozofie šermu</h2>
+            <h2 class="serif-title">Filozofie šermu</h2>
             <p>
               V nácviku nám pomáhají jak dochované učebnice starých šermířských mistrů, 
               tak i různé školy šermu. Absolvovali jsme několik seminářů, které se drží 
@@ -60,7 +60,7 @@ import { asset } from '../utils/paths.js';
             <img src={asset('/images/gallery-3.jpeg')} alt="Autenticita" />
           </div>
           <div class="about-content">
-            <h2>Autenticita</h2>
+            <h2 class="serif-title">Autenticita</h2>
             <p>
               Věrně reproduktujeme oblečení a zbraně 15.–16. století s důrazem na detail. 
               Naše repliky zbraní a autentické kostýmy vám umožní zažít historii zblízka.
@@ -80,7 +80,14 @@ import { asset } from '../utils/paths.js';
 
 <style>
   .about-section {
-    background: var(--bg-secondary);
+    padding: clamp(4rem, 10vw, 7rem) 0;
+  }
+  
+  .serif-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
   }
   
   .about-block {
@@ -116,15 +123,16 @@ import { asset } from '../utils/paths.js';
   }
   
   .about-content h2 {
-    color: var(--text-primary);
+    color: var(--text-light);
     margin-bottom: 1.5rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    font-weight: 700;
   }
   
   .about-content p {
     margin-bottom: 1rem;
-    color: var(--text-secondary);
+    color: rgba(232, 228, 222, 0.8);
   }
   
   .about-content p:last-child {
