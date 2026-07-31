@@ -1,14 +1,28 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import GalleryPreview from '../components/GalleryPreview.astro';
-import CTA from '../components/CTA.astro';
+import KonceptLayout from '../layouts/KonceptLayout.astro';
+import KonceptHeader from '../components/KonceptHeader.astro';
+import KonceptHero from '../components/KonceptHero.astro';
+import KonceptServices from '../components/KonceptServices.astro';
+import KonceptWhyUs from '../components/KonceptWhyUs.astro';
+import KonceptGallery from '../components/KonceptGallery.astro';
+import KonceptCTA from '../components/KonceptCTA.astro';
+import KonceptFooter from '../components/KonceptFooter.astro';
+import { page } from '../utils/paths.js';
 ---
 
-<BaseLayout title="Domů">
-  <Hero />
-  <Services />
-  <GalleryPreview />
-  <CTA />
-</BaseLayout>
+<KonceptLayout title="Domů">
+  <KonceptHeader />
+  <main>
+    <KonceptHero
+      title="Historický šerm s poctivou choreografií"
+      subtitle="Oživujeme historii tancem zbraní – od 15. do 16. století."
+      cta1={{ text: 'Poptat vystoupení!', href: page('/kontakt') }}
+      cta2={{ text: 'Více o nás', href: page('/o-nas') }}
+    />
+    <KonceptServices />
+    <KonceptWhyUs />
+    <KonceptGallery />
+    <KonceptCTA />
+  </main>
+  <KonceptFooter />
+</KonceptLayout>

@@ -1,97 +1,145 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { page } from '../utils/paths.js';
+import KonceptLayout from '../layouts/KonceptLayout.astro';
+import KonceptHeader from '../components/KonceptHeader.astro';
+import KonceptHero from '../components/KonceptHero.astro';
+import KonceptFooter from '../components/KonceptFooter.astro';
+import { asset } from '../utils/paths.js';
 ---
 
-<BaseLayout title="O nás" description="Příběh skupiny SHŠ Heretik. Šermíři s vášní a uměním z Mohelnice.">
-  <section class="page-hero">
-    <div class="container">
-      <h1>O NÁS</h1>
-      <p>Šermíři s vášní a uměním</p>
-    </div>
-  </section>
-  
-  <section class="content section">
-    <div class="container container--narrow">
-      <div class="content__block">
-        <h2>Náš příběh</h2>
-        <p>
-          Spolek HERETIK vznikl v roce 2020. Zabývá se tvorbou vystoupení, studiem 
-          dobových technik, nácvikem a předváděním šermu. Naši členové mají letitou 
-          praxi a zkušenosti z jiných šermířských skupin.
-        </p>
-        <p>
-          Tvoříme si vlastní choreografie, vtipné texty a scénky z odlišných druhů 
-          performancí – od commedie dell'arte až po různé fantastické povídky.
-        </p>
+<KonceptLayout title="O nás">
+  <KonceptHeader />
+  <main>
+    <KonceptHero
+      title="O nás"
+      subtitle="Příběh naší vášně pro historii a šerm"
+      backgroundImage={asset('/images/hero-1.jpeg')}
+    />
+    
+    <section class="about-section section">
+      <div class="container">
+        <div class="about-block">
+          <div class="about-image">
+            <img src={asset('/images/gallery-1.jpeg')} alt="Naše historie" />
+          </div>
+          <div class="about-content">
+            <h2>Naše historie</h2>
+            <p>
+              Spolek HERETIK vznikl v roce 2020. Zabývá se tvorbou vystoupení, studiem 
+              dobových technik, nácvikem a předváděním šermu. Naši členové mají letitou 
+              praxi a zkušenosti z jiných šermířských skupin.
+            </p>
+            <p>
+              Tvoříme si vlastní choreografie, vtipné texty a scénky z odlišných druhů 
+              performancí – od commedie dell'arte až po různé fantastické povídky.
+            </p>
+          </div>
+        </div>
+        
+        <div class="about-block reverse">
+          <div class="about-content">
+            <h2>Filozofie šermu</h2>
+            <p>
+              V nácviku nám pomáhají jak dochované učebnice starých šermířských mistrů, 
+              tak i různé školy šermu. Absolvovali jsme několik seminářů, které se drží 
+              odkazu šermířského mistra Petra Kozy, který nám předal zkušený lektor 
+              Martin Tureček.
+            </p>
+            <p>
+              Šerm není jen bojové umění – je to forma choreografického vystoupení, 
+              kde každý pohyb, každá pozice a každý výraz má svůj význam. Kombinujeme 
+              techniku s divadelním uměním pro nezapomenutelný zážitek.
+            </p>
+          </div>
+          <div class="about-image">
+            <img src={asset('/images/gallery-2.jpeg')} alt="Filozofie šermu" />
+          </div>
+        </div>
+        
+        <div class="about-block">
+          <div class="about-image">
+            <img src={asset('/images/gallery-3.jpeg')} alt="Autenticita" />
+          </div>
+          <div class="about-content">
+            <h2>Autenticita</h2>
+            <p>
+              Věrně reproduktujeme oblečení a zbraně 15.–16. století s důrazem na detail. 
+              Naše repliky zbraní a autentické kostýmy vám umožní zažít historii zblízka.
+            </p>
+            <p>
+              Dále někteří z nás měli možnost nahlédnout do školy Cechu Svatého Michaela, 
+              která nám také rozšířila studijní možnosti. Naše hlavní sídlo je v Mohelnici, 
+              ale rádi cestujeme po celé České republice.
+            </p>
+          </div>
+        </div>
       </div>
-      
-      <div class="content__block">
-        <h2>Naše škola</h2>
-        <p>
-          V nácviku nám pomáhají jak dochované učebnice starých šermířských mistrů, 
-          tak i různé školy šermu. Absolvovali jsme několik seminářů, které se drží 
-          odkazu šermířského mistra Petra Kozy, který nám předal zkušený lektor 
-          Martin Tureček.
-        </p>
-        <p>
-          Dále někteří z nás měli možnost nahlédnout do školy Cechu Svatého Michaela, 
-          která nám také rozšířila studijní možnosti.
-        </p>
-      </div>
-      
-      <div class="content__block">
-        <h2>Pro koho vystupujeme</h2>
-        <p>Dle vašich potřeb jsme schopni připravit vystoupení pro:</p>
-        <ul>
-          <li>Městské slavnosti a historické dny</li>
-          <li>Plesy a firemní večírky</li>
-          <li>Oslavy narozenin a rodinné akce</li>
-          <li>Dětské tábory a programy pro ZŠ</li>
-        </ul>
-        <p>
-          Naše hlavní sídlo je v Mohelnici, ale rádi cestujeme po celé České republice.
-        </p>
-        <p>
-          <a href={page('/kontakt')} class="btn btn--primary">Domluvit vystoupení</a>
-        </p>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+    </section>
+  </main>
+  <KonceptFooter />
+</KonceptLayout>
 
 <style>
-  .page-hero {
-    padding: 10rem 0 4rem;
-    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
-    text-align: center;
+  .about-section {
+    background: var(--bg-secondary);
   }
   
-  .page-hero h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    margin-bottom: 1rem;
+  .about-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
   }
   
-  .page-hero p {
-    color: var(--color-text-muted);
-    font-size: 1.25rem;
+  .about-block:last-child {
+    margin-bottom: 0;
   }
   
-  .content__block {
-    margin-bottom: 3rem;
+  .about-block.reverse {
+    direction: rtl;
   }
   
-  .content__block h2 {
+  .about-block.reverse > * {
+    direction: ltr;
+  }
+  
+  .about-image {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .about-content h2 {
+    color: var(--text-primary);
     margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
   
-  .content__block ul {
-    margin: 1rem 0 1.5rem 1.5rem;
-    color: var(--color-text-muted);
+  .about-content p {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
   }
   
-  .content__block li {
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
+  .about-content p:last-child {
+    margin-bottom: 0;
+  }
+  
+  @media (max-width: 900px) {
+    .about-block {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    
+    .about-block.reverse {
+      direction: ltr;
+    }
   }
 </style>

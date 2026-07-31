@@ -1,0 +1,30 @@
+---
+import { page } from '../utils/paths.js';
+---
+
+<section class="koncept-cta">
+  <div class="container">
+    <h2>Chcete zažít naši show naživo?</h2>
+    <p>Rezervujte si naše vystoupení pro vaši akci.</p>
+    <a href={page('/kontakt')} class="btn btn--primary">Poptat vystoupení</a>
+  </div>
+</section>
+
+<style>
+  .koncept-cta {
+    background: var(--bg-secondary);
+    padding: 5rem 0;
+    text-align: center;
+  }
+  
+  .koncept-cta h2 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .koncept-cta p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.15rem;
+  }
+</style>
