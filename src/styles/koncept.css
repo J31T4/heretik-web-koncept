@@ -1,6 +1,6 @@
 /* Koncept-navrh v2: Světlé pozadí, zlatá/terakota, sans-serif, 4-sloupcový grid */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
 
 :root {
   /* Světlé pozadí s tmavými sekcemi */
@@ -19,7 +19,7 @@
   --border-light: #E0E0E0;
   --border-dark: #3A3A3A;
   
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-body: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive, sans-serif;
   
   --radius: 12px;
   --radius-sm: 8px;
@@ -165,4 +165,9 @@ img { max-width: 100%; display: block; }
 ::selection {
   background: var(--accent-gold);
   color: white;
+}
+
+/* JOKE: Comic Sans úplně všude */
+* {
+  font-family: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', cursive, sans-serif !important;
 }
